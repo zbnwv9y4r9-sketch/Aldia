@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AlDía</title>
+<title>ADia</title>
 <meta name="theme-color" content="#16212E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="AlDía">
+<meta name="apple-mobile-web-app-title" content="ADia">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -248,10 +248,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
 </style>
 </head>
 <body class="locked">
-<div id="lock" class="lock" hidden><div class="lockin"><div class="brand">AlDía</div><p id="lockmsg" role="status" aria-live="polite"></p><div class="dots" id="dots" aria-hidden="true"></div><div class="pad" id="pad"></div></div></div>
+<div id="lock" class="lock" hidden><div class="lockin"><div class="brand">ADia</div><p id="lockmsg" role="status" aria-live="polite"></p><div class="dots" id="dots" aria-hidden="true"></div><div class="pad" id="pad"></div></div></div>
 <div class="app">
   <header class="top">
-    <div class="brandbar"><b>AlDía</b><div class="bb"><button id="skinbtn">Fondo</button><button id="lockbtn">Bloquear</button></div></div>
+    <div class="brandbar"><b>ADia</b><div class="bb"><button id="skinbtn">Fondo</button><button id="lockbtn">Bloquear</button></div></div>
     <div class="monthnav">
       <button class="navbtn" id="prev" aria-label="Mes anterior">‹</button>
       <h1 id="mtitle">…</h1>
@@ -778,17 +778,17 @@ ${raw}`;
 
 /* ---------- Respaldo ---------- */
 function collectAll(){
-  const out={app:"AlDia",version:1,fecha:new Date().toISOString(),datos:{}};
+  const out={app:"ADia",version:1,fecha:new Date().toISOString(),datos:{}};
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("gm:")&&k!=="gm:lock")out.datos[k.slice(3)]=JSON.parse(localStorage.getItem(k))}}catch(e){}
   return out;
 }
 async function exportBackup(){
   const data=JSON.stringify(collectAll(),null,1);
-  const name="AlDia-respaldo-"+todayISO()+".json";
+  const name="ADia-respaldo-"+todayISO()+".json";
   const blob=new Blob([data],{type:"application/json"});
   try{
     const file=new File([blob],name,{type:"application/json"});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Respaldo AlDía"});return}
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Respaldo ADia"});return}
   }catch(e){if(e&&e.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
@@ -797,14 +797,14 @@ async function exportBackup(){
 async function importBackup(f){
   try{
     const j=JSON.parse(await f.text());
-    if(!j||j.app!=="AlDia"||typeof j.datos!=="object")throw 0;
+    if(!j||(j.app!=="ADia"&&j.app!=="AlDia")||typeof j.datos!=="object")throw 0;
     const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("gm:")&&k!=="gm:lock")keys.push(k)}
     keys.forEach(k=>localStorage.removeItem(k));
     Object.entries(j.datos).forEach(([k,v])=>{if(k!=="lock")localStorage.setItem("gm:"+k,JSON.stringify(v))});
     for(const k in months)delete months[k];
     const st=j.datos.settings;if(st){customCats=Array.isArray(st.customCats)?st.customCats:[];if(st.skin)applySkin(st.skin)}
     toast("Respaldo cargado");tab="gastos";go();
-  }catch(e){toast("Ese archivo no es un respaldo de AlDía")}
+  }catch(e){toast("Ese archivo no es un respaldo de ADia")}
 }
 
 /* ---------- Navegación ---------- */

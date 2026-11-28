@@ -1,4 +1,4 @@
-# AlDía
+# ADia
 
 App para anotar los gastos e ingresos del mes, marcar pagos y ver cuánto te queda. Funciona en el navegador y se instala en el celular como una app.
 
